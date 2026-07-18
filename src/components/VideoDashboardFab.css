@@ -1,0 +1,2 @@
+.video-fab{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#6c63ff,#00c7ff);color:white;font-size:22px;box-shadow:0 10px 30px rgba(12,12,20,0.32);z-index:11000;text-decoration:none}
+.video-fab:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(12,12,30,0.36)}

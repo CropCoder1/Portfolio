@@ -1,0 +1,105 @@
+/* Global animations and utilities for the portfolio */
+:root{
+  --accent: #6c63ff;
+  --glass-bg: rgba(255,255,255,0.06);
+}
+
+*{box-sizing:border-box}
+body.reduced-motion *, .reduced-motion *{
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Fade / reveal animations */
+.reveal-up{
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 600ms cubic-bezier(.2,.9,.3,1), opacity 600ms ease;
+}
+.reveal-left{
+  transform: translateX(-20px);
+  opacity: 0;
+  transition: transform 600ms cubic-bezier(.2,.9,.3,1), opacity 600ms ease;
+}
+.fade{
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+/* When the container becomes in-view, animate children */
+.section-container.in-view .reveal-up,
+.section-container.in-view .fade,
+.section-container.in-view .reveal-left{
+  transform: translateX(0) translateY(0);
+  opacity: 1;
+}
+
+/* Staggered children: add small delays for nice effect */
+.stagger > *{
+  transition-delay: 120ms;
+}
+.stagger > *:nth-child(1){transition-delay: 0ms}
+.stagger > *:nth-child(2){transition-delay: 80ms}
+.stagger > *:nth-child(3){transition-delay: 160ms}
+.stagger > *:nth-child(4){transition-delay: 240ms}
+.stagger > *:nth-child(5){transition-delay: 320ms}
+
+/* Subtle glass-card hover lift */
+.glass-card{
+  background: var(--glass-bg);
+  backdrop-filter: blur(6px) saturate(120%);
+  border-radius: 12px;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+.glass-card:hover{transform: translateY(-6px); box-shadow: 0 10px 30px rgba(12,12,20,0.25)}
+
+/* Contact methods */
+.contact-method{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;text-decoration:none;color:inherit;transition:transform 180ms ease, box-shadow 180ms ease}
+.contact-method:hover{transform: translateY(-6px); box-shadow: 0 8px 20px rgba(0,0,0,0.12)}
+.contact-icon{font-size:20px}
+
+/* Button micro-interaction */
+.btn{display:inline-flex;align-items:center;gap:8px}
+.btn .arrow{display:inline-block;transform:translateX(0);transition:transform 220ms ease}
+.btn:hover .arrow{transform:translateX(6px)}
+
+/* subtle form input focus */
+input:focus, textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(108,99,255,0.12);border-color:var(--accent)}
+
+/* Small utilities */
+.animate-fade-in{opacity:0;transform:translateY(8px);transition:opacity 500ms ease, transform 500ms ease}
+.section-container.in-view .animate-fade-in{opacity:1;transform:none}
+
+/* Footer */
+.footer{opacity:0;transform:translateY(8px);transition:opacity 600ms ease, transform 600ms ease}
+.section-container.in-view .footer{opacity:1;transform:none}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:0ms !important}
+}
+
+/* Interactive text and click micro-interactions */
+.interactive{cursor:pointer;transition:transform 180ms cubic-bezier(.2,.9,.3,1), color 180ms ease}
+.interactive:hover{transform:translateY(-3px); color: var(--accent)}
+.interactive:active{transform:translateY(-1px) scale(0.99)}
+
+/* Click ripple using pseudo-element (works on elements with position relative) */
+.click-animate{position:relative;overflow:hidden}
+.click-animate::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:rgba(108,99,255,0.14);transform:translate(-50%,-50%) scale(0);opacity:0;transition:transform 420ms cubic-bezier(.2,.9,.3,1),opacity 420ms ease}
+.click-animate:active::after{transform:translate(-50%,-50%) scale(20);opacity:1;transition:transform 420ms cubic-bezier(.2,.9,.3,1),opacity 420ms ease}
+
+/* Section gradient overlay for professional color grading */
+.section-graded{position:relative;overflow:hidden}
+.section-graded::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg, rgba(108,99,255,0.12), rgba(0,199,255,0.06) 40%, rgba(255,255,255,0.02));pointer-events:none;mix-blend-mode:overlay}
+.section-graded .glass-card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));}
+
+/* Animated subtle moving gradient */
+.graded-animated::before{background:linear-gradient(120deg, rgba(108,99,255,0.12), rgba(0,199,255,0.06) 40%, rgba(255,255,255,0.02));background-size:200% 200%;animation:gradeShift 12s linear infinite}
+@keyframes gradeShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* Cursor follower (DOM element follows pointer) */
+.cursor-follower{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;pointer-events:none;mix-blend-mode:hard-light;transform:translate(-50%,-50%) scale(0.9);background:radial-gradient(circle at 30% 30%, rgba(108,99,255,0.95), rgba(108,99,255,0.45) 40%, rgba(108,99,255,0.06) 70%);box-shadow:0 6px 24px rgba(108,99,255,0.14);z-index:9999;transition:transform 260ms cubic-bezier(.2,.9,.3,1),opacity 220ms ease, width 220ms ease, height 220ms ease}
+.cursor-follower.hidden{opacity:0}
+.cursor-follower.big{width:36px;height:36px}
+
