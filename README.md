@@ -1,4 +1,4 @@
-# Shiv Thakare | Personal Portfolio
+# Shivnayan Thakare | Personal Portfolio
 
 A modern, interactive personal portfolio website built with React. This project showcases education, skills, projects, interests, and contact information in a polished single-page experience.
 
